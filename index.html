@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Mustabsyir Academy - Belajar Ushul Fiqh, Bahasa Arab Anak 7-16 th, Ilmu Syar'i (Maqasid Syari'ah) & Bahasa Inggris Anak (Coming Soon). Harga Rp75.000/kelas/bulan.">
+  <title>Mustabsyir Academy | Kelas Pilihan | Rp75.000/kelas | Ustadz Toyyib (Alumni Madinah)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #0f5c4b;
+      --primary-dark: #084438;
+      --primary-light: #258571;
+      --gold: #c9a03d;
+      --gold-dark: #a67c1e;
+      --gold-light: #f1e0a8;
+      --white: #ffffff;
+      --light-bg: #faf8f2;
+      --dark-bg: #0c1412;
+      --card-light: rgba(255, 255, 255, 0.96);
+      --text-dark: #1f2a27;
+      --shadow-sm: 0 15px 35px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 20px 40px rgba(0, 0, 0, 0.08);
+      --shadow-gold: 0 15px 30px rgba(201, 160, 61, 0.15);
+    }
+
+    body.dark {
+      --white: #0c1412;
+      --light-bg: #0f1815;
+      --card-light: rgba(22, 32, 28, 0.98);
+      --text-dark: #e8edea;
+      background: #0c1412;
+      color: #e8edea;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      transition: background 0.3s, color 0.2s;
+      overflow-x: hidden;
+    }
+
+    /* Loading Screen */
+    #loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #06201b, #010a07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      flex-direction: column;
+      transition: opacity 0.7s ease;
+    }
+
+    .loader-premium {
+      text-align: center;
+      animation: fadeInUp 0.9s ease;
+    }
+
+    .loader-premium .logo-load {
+      font-size: 3.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--gold), #f9e6a3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 2px;
+    }
+
+    .loader-premium .bar {
+      width: 220px;
+      height: 3px;
+      background: rgba(201, 160, 61, 0.2);
+      border-radius: 10px;
+      margin: 20px auto;
+      overflow: hidden;
+    }
+
+    .loader-premium .bar-fill {
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--primary-light));
+      animation: loadMove 1.2s ease infinite alternate;
+    }
+
+    .arabic-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-top: 15px;
+      opacity: 0.9;
+    }
+
+    .motivation-text {
+      color: var(--gold-light);
+      margin-top: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes loadMove {
+      0% { width: 10%; }
+      100% { width: 90%; }
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.88);
+      z-index: 1000;
+      padding: 0.8rem 2rem;
+      transition: 0.25s;
+      border-bottom: 1px solid rgba(201, 160, 61, 0.25);
+    }
+    body.dark .navbar { background: rgba(12, 20, 18, 0.92); border-bottom-color: rgba(201, 160, 61, 0.3); }
+    .navbar.scrolled { background: rgba(15, 92, 75, 0.96); box-shadow: var(--shadow-sm); }
+    .navbar.scrolled .logo, .navbar.scrolled .nav-links a { color: white; }
+    .navbar.scrolled .dark-toggle { color: var(--gold-light); }
+    .nav-container { max-width: 1400px; margin: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .logo { font-size: 1.8rem; font-weight: 800; background: linear-gradient(125deg, var(--primary), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: -0.5px; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a { text-decoration: none; font-weight: 600; color: #1f2a27; transition: 0.2s; font-size: 0.95rem; }
+    body.dark .nav-links a { color: #dce5e1; }
+    .nav-links a:hover { color: var(--gold); }
+    .menu-toggle { display: none; font-size: 1.6rem; cursor: pointer; }
+    .dark-toggle { background: none; border: none; font-size: 1.2rem; cursor: pointer; margin-left: 0.5rem; color: var(--primary); }
+
+    /* Hero */
+    .hero {
+      min-height: 95vh;
+      position: relative;
+      background: linear-gradient(125deg, #fef8ed 0%, #fdf3e0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    body.dark .hero { background: linear-gradient(135deg, #0b1814, #05120e); }
+    .hero-content { max-width: 950px; padding: 2rem; position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201, 160, 61, 0.15);
+      backdrop-filter: blur(4px);
+      padding: 6px 22px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(201, 160, 61, 0.5);
+    }
+    .hero h1 { font-size: 4.5rem; font-weight: 800; background: linear-gradient(135deg, #0f5c4b, #c9a03d); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: -1px; margin-bottom: 0.5rem; }
+    .hero .subtitle { font-size: 1.7rem; font-weight: 500; color: #4a5b54; margin-bottom: 1rem; }
+    body.dark .hero .subtitle { color: #cbdcd6; }
+    .hero .description { font-size: 1.05rem; color: #5c6b64; max-width: 600px; margin: 0 auto 2rem; line-height: 1.6; }
+    .btn { padding: 14px 34px; border-radius: 50px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 12px; transition: all 0.3s ease; border: none; cursor: pointer; font-size: 0.95rem; }
+    .btn-primary { background: linear-gradient(105deg, var(--primary), #1a7b64); color: white; box-shadow: 0 6px 18px rgba(15, 92, 75, 0.3); }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15, 92, 75, 0.4); }
+    .btn-outline { border: 2px solid var(--gold); background: transparent; color: var(--gold-dark); }
+    .btn-outline:hover { background: var(--gold); color: #1f2a27; border-color: var(--gold); transform: translateY(-2px); }
+    .btn-wa-admin { background: #25d366; color: white; border: none; padding: 14px 28px; border-radius: 60px; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 12px; font-size: 1rem; text-decoration: none; }
+    .btn-wa-admin:hover { transform: scale(1.02); background: #20b359; box-shadow: 0 10px 20px rgba(37,211,102,0.3); }
+    .scroll-indicator { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); animation: float 2s infinite; }
+    @keyframes float { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
+
+    section { padding: 90px 20px; }
+    .container { max-width: 1300px; margin: auto; }
+    .section-title { font-size: 2.5rem; text-align: center; margin-bottom: 2.8rem; font-weight: 700; letter-spacing: -0.3px; position: relative; display: inline-block; width: 100%; }
+    .section-title:after { content: ''; position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); width: 70px; height: 3px; background: linear-gradient(90deg, var(--gold), var(--primary)); border-radius: 3px; }
+    .glass-card { background: var(--card-light); backdrop-filter: blur(8px); border-radius: 1.8rem; padding: 2rem; transition: all 0.3s; border: 1px solid rgba(201, 160, 61, 0.2); box-shadow: var(--shadow-sm); height: 100%; display: flex; flex-direction: column; }
+    .glass-card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: var(--shadow-gold); }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .package-price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 15px 0;
+    }
+    .btn-package { margin-top: auto; justify-content: center; }
+
+    /* Coming Soon Badge */
+    .coming-soon {
+      background: #e67e22;
+      color: white;
+      font-size: 0.7rem;
+      padding: 4px 12px;
+      border-radius: 40px;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    /* SLIDER / CAROUSEL FLYER */
+    .flyer-slider-section {
+      background: linear-gradient(135deg, #0a3028, #0a3d32);
+      position: relative;
+      overflow: hidden;
+    }
+    body.dark .flyer-slider-section {
+      background: linear-gradient(135deg, #071d18, #0a2a23);
+    }
+    .slider-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      padding: 0 50px;
+    }
+    .slider-wrapper {
+      overflow: hidden;
+      border-radius: 2rem;
+    }
+    .slider-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+    .flyer-slide {
+      flex: 0 0 100%;
+      padding: 0 15px;
+    }
+    .flyer-card-slide {
+      background: linear-gradient(145deg, #fffbf0, #fff5e2);
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 2px solid var(--gold);
+      box-shadow: 0 25px 40px rgba(0,0,0,0.2);
+      text-align: center;
+      height: 100%;
+    }
+    body.dark .flyer-card-slide {
+      background: #1e2a2a;
+      border-color: var(--gold);
+    }
+    .flyer-icon {
+      font-size: 3rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .flyer-card-slide h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+    body.dark .flyer-card-slide h3 {
+      color: var(--gold-light);
+    }
+    .flyer-card-slide .price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 15px 0;
+    }
+    .flyer-card-slide .teacher {
+      background: rgba(201,160,61,0.15);
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      margin: 10px 0;
+    }
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--gold);
+      color: #1f2a27;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.3rem;
+      transition: all 0.2s;
+      z-index: 10;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .slider-btn:hover {
+      background: var(--gold-dark);
+      transform: translateY(-50%) scale(1.05);
+    }
+    .slider-btn.prev { left: 0; }
+    .slider-btn.next { right: 0; }
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 25px;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(201,160,61,0.4);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .dot.active {
+      background: var(--gold);
+      transform: scale(1.2);
+    }
+    @media (max-width: 700px) {
+      .slider-container { padding: 0 30px; }
+      .slider-btn { width: 35px; height: 35px; font-size: 1rem; }
+      .flyer-card-slide h3 { font-size: 1.3rem; }
+      .flyer-card-slide .price { font-size: 1.5rem; }
+    }
+
+    /* Schedule Table */
+    .schedule-card {
+      background: var(--card-light);
+      border-radius: 1.8rem;
+      padding: 2rem;
+      border: 1px solid rgba(201, 160, 61, 0.2);
+      box-shadow: var(--shadow-sm);
+      margin-top: 2rem;
+    }
+    .schedule-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      border-bottom: 1px solid rgba(201,160,61,0.2);
+    }
+    .schedule-item:last-child {
+      border-bottom: none;
+    }
+    .schedule-time {
+      min-width: 200px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .schedule-title {
+      font-weight: 600;
+    }
+    @media (max-width: 600px) {
+      .schedule-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .schedule-time {
+        min-width: auto;
+      }
+    }
+
+    /* Grup Member Private */
+    .private-group-card {
+      background: linear-gradient(135deg, #0f5c4b, #0a3d32);
+      border-radius: 2rem;
+      padding: 2rem;
+      text-align: center;
+      color: white;
+      margin-top: 1.5rem;
+      box-shadow: 0 25px 35px -12px rgba(0,0,0,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .private-group-card::before {
+      content: "🔒";
+      font-size: 140px;
+      position: absolute;
+      bottom: -30px;
+      right: -20px;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+    .lock-icon {
+      background: rgba(255,255,255,0.2);
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-size: 2.2rem;
+      backdrop-filter: blur(4px);
+    }
+    .admin-number-box {
+      background: rgba(255,255,255,0.15);
+      border-radius: 60px;
+      padding: 12px 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px 0;
+      backdrop-filter: blur(8px);
+    }
+    .info-zoom-hidden {
+      background: rgba(0,0,0,0.3);
+      border-radius: 1rem;
+      padding: 1rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      border-left: 3px solid var(--gold);
+      text-align: left;
+    }
+
+    /* Flyer Maqasid - Dengan teks baru */
+    .flyer-maqasid {
+      background: linear-gradient(135deg, #fff9ef, #fff3e3);
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 1px solid var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+    body.dark .flyer-maqasid { background: #182622; }
+
+    /* Sertifikat */
+    .certificate-preview {
+      background: linear-gradient(145deg, #fffbf0, #fff5e2);
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 2px solid var(--gold);
+    }
+    .student-name { font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--gold-dark)); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; border-bottom: 2px solid var(--gold); }
+    .signature-canvas { border: 2px solid var(--gold); background: white; border-radius: 12px; width: 200px; height: 80px; cursor: crosshair; }
+    .teacher-panel { background: var(--primary-dark); border-radius: 2rem; padding: 2rem; color: white; }
+
+    footer { background: #071c17; color: #cfddd8; padding: 2rem; text-align: center; margin-top: 2rem; }
+    .wa-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); transition: 0.2s; z-index: 99; text-decoration: none; color: white; }
+    .back-top { position: fixed; bottom: 100px; right: 30px; background: var(--primary); width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0.8; z-index: 99; color: white; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; flex-direction: column; width: 100%; background: var(--card-light); padding: 1rem; border-radius: 2rem; margin-top: 0.8rem; }
+      .nav-links.show { display: flex; }
+      .menu-toggle { display: block; }
+      .hero h1 { font-size: 2.8rem; }
+      .hero .subtitle { font-size: 1.3rem; }
+      .section-title { font-size: 1.9rem; }
+      .package-price { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MUQODDIMAH / LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loader-premium">
+    <div class="logo-load">MUSTABSYIR ACADEMY</div>
+    <div class="bar"><div class="bar-fill"></div></div>
+    <div class="arabic-text">وَقُل رَّبِّ زِدْنِي عِلْمًا</div>
+    <p style="color: var(--gold-light); margin-top: 10px; font-size: 0.8rem;">"Ya Tuhanku, tambahkanlah ilmu kepadaku"</p>
+    <div class="motivation-text">
+      ✨ <strong>Tholabul Ilmi</strong> ✨<br>
+      <i class="fas fa-leaf"></i> Ilmu adalah cahaya kehidupan<br>
+      <i class="fas fa-star"></i> Semangat menuntut ilmu!
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container"><div class="logo">M✦STABSYIR</div><div class="menu-toggle" id="mobileMenu"><i class="fas fa-bars"></i></div>
+    <ul class="nav-links" id="navLinks"><li><a href="#beranda">Beranda</a></li><li><a href="#program">Program</a></li><li><a href="#flyerSlider">Info Kelas</a></li><li><a href="#jadwal">Jadwal</a></li><li><a href="#flyerSpecial">Maqasid</a></li><li><a href="#aksesMember">Akses Member</a></li><li><a href="#langganan">Langganan</a></li><li><a href="#" id="teacherMenuBtn" style="color: var(--gold);"><i class="fas fa-certificate"></i> Sertifikat</a></li></ul>
+    <button id="darkModeBtn" class="dark-toggle"><i class="fas fa-moon"></i></button>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="beranda" class="hero">
+  <div class="hero-content"><div class="hero-badge"><i class="fas fa-university"></i> Alumni Universitas Islam Madinah</div><h1>MUSTABSYIR ACADEMY</h1><div class="subtitle">Belajar Syari & Bahasa bersama Asatidz</div><p class="description">Zoom interaktif: Pilih kelas sesuai kebutuhan Anda. <strong>Rp75.000/kelas/bulan</strong>. Program <strong>Maqasid Syari'iah</strong> juga tersedia dari Alumni Madinah.</p><div class="btn-group"><a href="#langganan" class="btn btn-primary"><i class="fas fa-calendar-plus"></i> Pilih Kelas Sekarang</a><a href="#flyerSpecial" class="btn btn-outline"><i class="fas fa-scroll"></i> Program Maqasid</a></div></div>
+  <div class="scroll-indicator"><a href="#program"><i class="fas fa-chevron-down"></i></a></div>
+</section>
+
+<!-- SLIDER FLYER (Carousel) -->
+<section id="flyerSlider" class="flyer-slider-section">
+  <div class="container">
+    <h2 class="section-title" style="color: var(--gold-light);">📢 Info Program Unggulan</h2>
+    <div class="slider-container">
+      <div class="slider-btn prev" id="prevSlide"><i class="fas fa-chevron-left"></i></div>
+      <div class="slider-wrapper">
+        <div class="slider-track" id="sliderTrack">
+          <!-- Slide 1: Ushul Fiqh -->
+          <div class="flyer-slide">
+            <div class="flyer-card-slide">
+              <div class="flyer-icon"><i class="fas fa-balance-scale"></i></div>
+              <h3>Ushul Fiqh</h3>
+              <p>Kaidah Ushul, Qiyas, Maqasid Syariah, Fiqh Kontemporer</p>
+              <div class="price">Rp75.000<span style="font-size:1rem;">/bulan</span></div>
+              <div class="teacher"><i class="fas fa-chalkboard-user"></i> Ustadz Toyyib Maulidi, Lc., M.Pd. <br> <small>🎓 Alumni Universitas Islam Madinah</small></div>
+              <a href="https://wa.me/6285882490309?text=Assalamu'alaikum%20saya%20tertarik%20kelas%20USHUL%20FIQH%20Mustabsyir%20Academy%20(75rb)" class="btn btn-primary" style="margin-top:15px; display:inline-flex;"><i class="fab fa-whatsapp"></i> Daftar Sekarang</a>
+            </div>
+          </div>
+          <!-- Slide 2: Bahasa Arab Anak -->
+          <div class="flyer-slide">
+            <div class="flyer-card-slide">
+              <div class="flyer-icon"><i class="fas fa-quran"></i></div>
+              <h3>Bahasa Arab <span style="background:#258571; font-size:0.7rem; padding:2px 8px; border-radius:40px;">Anak-Anak</span></h3>
+              <p>Metode Fun Learning, percakapan Islami, kosa kata harian. Khusus usia 7-16 tahun.</p>
+              <div class="price">Rp75.000<span style="font-size:1rem;">/bulan</span></div>
+              <div class="teacher"><i class="fas fa-chalkboard-user"></i> Ustadz Hamzah <br> <small>Pengajar Bahasa</small></div>
+              <a href="https://wa.me/6285882490309?text=Assalamu'alaikum%20saya%20tertarik%20kelas%20BAHASA%20ARAB%20ANAK%20Mustabsyir%20Academy%20(75rb)" class="btn btn-primary" style="margin-top:15px; display:inline-flex;"><i class="fab fa-whatsapp"></i> Daftar Sekarang</a>
+            </div>
+          </div>
+          <!-- Slide 3: Ilmu Syar'i (Maqasid Syari'iah) dengan teks baru -->
+          <div class="flyer-slide">
+            <div class="flyer-card-slide">
+              <div class="flyer-icon"><i class="fas fa-scroll"></i></div>
+              <h3>Ilmu Syar'i <br><small>(Maqasid Syari'iah)</small></h3>
+              <p>Kupas Tuntas Maksud & Tujuan Syariat Islam</p>
+              <div class="price">Program Khusus</div>
+              <div class="teacher"><i class="fas fa-graduation-cap"></i> Pemateri : Alumni MADINAH</div>
+              <a href="https://wa.me/6285882490309?text=Assalamu'alaikum%20saya%20tertarik%20program%20MAQASID%20SYARI'IAH" class="btn btn-primary" style="margin-top:15px; background: linear-gradient(105deg, var(--gold), #b8860b); display:inline-flex;"><i class="fab fa-whatsapp"></i> Info Program</a>
+            </div>
+          </div>
+          <!-- Slide 4: Bahasa Inggris Anak (Coming Soon) -->
+          <div class="flyer-slide">
+            <div class="flyer-card-slide">
+              <div class="flyer-icon"><i class="fas fa-language"></i></div>
+              <h3>Bahasa Inggris <span style="background:#258571; font-size:0.7rem; padding:2px 8px; border-radius:40px;">Anak-Anak</span></h3>
+              <p>Kelas Bahasa Inggris khusus untuk anak-anak. Metode pembelajaran menyenangkan.</p>
+              <div class="coming-soon"><i class="fas fa-clock"></i> Coming Soon</div>
+              <div class="teacher"><i class="fas fa-chalkboard-user"></i> Segera hadir</div>
+              <button class="btn btn-outline" style="margin-top:15px; cursor: default;" disabled><i class="fas fa-hourglass-half"></i> Segera Dibuka</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-btn next" id="nextSlide"><i class="fas fa-chevron-right"></i></div>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+  </div>
+</section>
+
+<!-- Jadwal Belajar -->
+<section id="jadwal" style="background: var(--light-bg);"><div class="container">
+  <h2 class="section-title" data-aos="fade-up">📅 Jadwal Belajar</h2>
+  <div class="schedule-card" data-aos="zoom-in">
+    <div class="schedule-item">
+      <div class="schedule-time"><i class="fas fa-mosque"></i> Jumat, 20.00 - 21.00 WIB</div>
+      <div class="schedule-title">📖 Ushul Fiqh</div>
+    </div>
+    <div class="schedule-item">
+      <div class="schedule-time"><i class="fas fa-quran"></i> Senin & Rabu, 20.00 - 21.00 WIB</div>
+      <div class="schedule-title">🧒 Bahasa Arab (Anak-Anak)</div>
+    </div>
+    <div class="schedule-item">
+      <div class="schedule-time"><i class="fas fa-scroll"></i> Senin & Rabu, 21.00 - 21.30 WIB</div>
+      <div class="schedule-title">📚 Ilmu Syar'i (Maqasid Syari'iah)</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Program Unggulan - Detail Kelas (4 Kelas) -->
+<section id="program"><div class="container"><h2 class="section-title" data-aos="fade-up">📚 Detail Kelas Favorit Anda</h2>
+  <div class="grid-4">
+    <!-- Kelas 1: Ushul Fiqh -->
+    <div class="glass-card" data-aos="flip-left">
+      <i class="fas fa-balance-scale fa-3x" style="color:var(--gold);"></i>
+      <h3 style="margin: 15px 0;">Ushul Fiqh</h3>
+      <p>Kaidah Ushul, Qiyas, Maqasid Syariah, Fiqh Kontemporer. Dibimbing langsung oleh alumni Universitas Islam Madinah.</p>
+      <div style="margin: 10px 0;"><i class="fas fa-chalkboard-user"></i> <strong>Ustadz Toyyib Maulidi, Lc., M.Pd.</strong><br><small>🎓 Universitas Islam Madinah</small></div>
+      <div class="package-price">Rp75.000 <small>/bulan</small></div>
+      <a href="https://wa.me/6285882490309?text=Assalamu'alaikum%20saya%20tertarik%20kelas%20USHUL%20FIQH%20Mustabsyir%20Academy%20(75rb)%0ANama%20%3A%0AAsal%20Kota%20%3A" class="btn btn-primary btn-package" style="text-decoration: none;"><i class="fab fa-whatsapp"></i> Ambil Kelas Ini</a>
+    </div>
+    
+    <!-- Kelas 2: Bahasa Arab Anak -->
+    <div class="glass-card" data-aos="flip-left">
+      <i class="fas fa-quran fa-3x" style="color:var(--gold);"></i>
+      <h3 style="margin: 15px 0;">Bahasa Arab <span style="background:#258571; font-size:0.7rem; padding:2px 8px; border-radius:40px; color:white;">Anak-Anak</span></h3>
+      <p>Metode Fun Learning, percakapan Islami, kosa kata harian, pembelajaran interaktif. Khusus untuk anak-anak (usia 7-16 tahun).</p>
+      <div style="margin: 10px 0;"><i class="fas fa-chalkboard-user"></i> <strong>Ustadz Hamzah</strong><br><small>Pengajar Bahasa</small></div>
+      <div class="package-price">Rp75.000 <small>/bulan</small></div>
+      <a href="https://wa.me/6285882490309?text=Assalamu'alaikum%20saya%20tertarik%20kelas%20BAHASA%20ARAB%20ANAK%20Mustabsyir%20Academy%20(75rb)%0ANama%20%3A%0AAsal%20Kota%20%3A%0ANama%20Anak%20%3A%0AUsia%20Anak%20%3A" class="btn btn-primary btn-package" style="text-decoration: none;"><i class="fab fa-whatsapp"></i> Ambil Kelas Ini</a>
+    </div>
+    
+    <!-- Kelas 3: Ilmu Syar'i (Maqasid Syari'iah) dengan teks baru -->
+    <div class="glass-card" data-aos="flip-left">
+      <i class="fas fa-scroll fa-3x" style="color:var(--gold);"></i>
+      <h3 style="margin: 15px 0;">Ilmu Syar'i <br><small>(Maqasid Syari'iah)</small></h3>
+      <p>Kupas Tuntas Maksud & Tujuan Syariat Islam. Pemateri Alumni Universitas Islam Madinah.</p>
+      <div style="margin: 10px 0;">
+        <div><i class="fas fa-file-pdf"></i> <strong>Tersedia gratis modul PDF + e-sertifikat free bagi yang belajar tuntas</strong></div>
+        <div style="margin-top: 8px;"><i class="fas fa-video"></i> <strong>Media belajar Google Meet/Zoom</strong></div>
+        <div style="margin-top: 8px;"><i class="fas fa-certificate"></i> <strong>Free e-sertifikat bagi yang belajar tuntas</strong></div>
+      </div>
+      <div style="margin: 15px 0;"><i class="fas fa-graduation-cap"></i> <strong>Pemateri : Alumni MADINAH</strong></div>
+      <a href="https://wa.me/6285882490309?text=Assalamu'alaikum%20saya%20tertarik%20program%20MAQASID%20SYARI'IAH" class="btn btn-primary btn-package" style="background: linear-gradient(105deg, var(--gold), #b8860b); text-decoration: none;"><i class="fab fa-whatsapp"></i> Info Program</a>
+    </div>
+    
+    <!-- Kelas 4: Bahasa Inggris Anak (Coming Soon) -->
+    <div class="glass-card" data-aos="flip-left">
+      <i class="fas fa-language fa-3x" style="color:var(--gold);"></i>
+      <h3 style="margin: 15px 0;">Bahasa Inggris <span style="background:#258571; font-size:0.7rem; padding:2px 8px; border-radius:40px; color:white;">Anak-Anak</span></h3>
+      <p>Kelas Bahasa Inggris khusus untuk anak-anak. Metode pembelajaran menyenangkan dan interaktif.</p>
+      <div style="margin: 10px 0;"><i class="fas fa-chalkboard-user"></i> <strong>Coming Soon</strong><br><small>Segera hadir</small></div>
+      <div class="coming-soon" style="margin: 15px 0;"><i class="fas fa-clock"></i> Coming Soon</div>
+      <button class="btn btn-outline" style="cursor: default;" disabled><i class="fas fa-hourglass-half"></i> Segera Dibuka</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- Program Maqasid Syari'iah - Bagian Eksklusif dengan teks baru -->
+<section id="flyerSpecial" style="background: var(--light-bg);"><div class="container">
+  <h2 class="section-title" data-aos="fade-up">✨ Program Eksklusif: Maqasid Syari'iah</h2>
+  <div class="flyer-maqasid" data-aos="zoom-in">
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; margin-bottom:1rem;">
+      <div>
+        <h2><i class="fas fa-book-open"></i> ILMU SYARI'</h2>
+        <p>Kupas Tuntas: MAQASID SYARI'IAH — Tujuan Syariat Islam</p>
+      </div>
+      <div style="background:var(--gold); padding:5px 15px; border-radius:40px; font-weight:bold;">
+        <i class="fas fa-graduation-cap"></i> Pemateri : Alumni MADINAH
+      </div>
+    </div>
+    
+    <!-- Fasilitas dengan teks baru sesuai permintaan -->
+    <div style="margin: 1.5rem 0;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px; flex-wrap: wrap;">
+        <i class="fas fa-file-pdf" style="font-size: 1.5rem; color: var(--gold);"></i>
+        <span><strong>Tersedia gratis modul PDF + e-sertifikat free bagi yang belajar tuntas</strong></span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px; flex-wrap: wrap;">
+        <i class="fas fa-video" style="font-size: 1.5rem; color: var(--gold);"></i>
+        <span><strong>Media belajar Google Meet/Zoom</strong></span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px; flex-wrap: wrap;">
+        <i class="fas fa-certificate" style="font-size: 1.5rem; color: var(--gold);"></i>
+        <span><strong>Free e-sertifikat bagi yang belajar tuntas</strong></span>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 1.5rem;">
+      <a href="https://wa.me/6285882490309?text=Assalamu'alaikum%20saya%20tertarik%20program%20MAQASID%20SYARI'IAH" class="btn-wa-admin" style="background:#25d366; color:white;" target="_blank">
+        <i class="fab fa-whatsapp"></i> Daftar Sekarang: +62 858-8249-0309
+      </a>
+      <span style="margin-left: 1rem;"><i class="fas fa-calendar-alt"></i> Pendaftaran dibuka setiap bulan</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- Akses Member Private -->
+<section id="aksesMember" style="background: var(--light-bg);"><div class="container">
+  <h2 class="section-title" data-aos="fade-up">🔐 Akses Grup Member & Zoom Private</h2>
+  <div class="private-group-card" data-aos="zoom-in">
+    <div class="lock-icon"><i class="fas fa-lock"></i></div>
+    <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Grup Private Khusus Member Berbayar</h3>
+    <p style="margin-bottom: 1rem; opacity: 0.9;">Link Zoom & Grup WhatsApp eksklusif hanya untuk santri yang telah melakukan konfirmasi pembayaran.</p>
+    <div class="admin-number-box"><i class="fab fa-whatsapp fa-2x"></i><span>+62 858-8249-0309</span></div>
+    <a href="https://wa.me/6285882490309?text=Assalamu'alaikum%20Warahmatullah%20Wabarakatuh%0A%0ASaya%20tertarik%20bergabung%20dengan%20Mustabsyir%20Academy.%0A%0ANama%20%3A%20%0AAsal%20Kota%20%3A%0APilihan%20Kelas%20%3A%20(1%20kelas%2075rb)%0A%0AMohon%20informasi%20pembayaran%20dan%20akses%20grup%20member.%20Jazakallah%20Khair." class="btn-wa-admin" style="background: #25d366; font-size: 1.1rem; padding: 14px 32px;" target="_blank"><i class="fab fa-whatsapp"></i> Hubungi Admin untuk Verifikasi & Akses</a>
+    <div class="info-zoom-hidden"><i class="fas fa-info-circle"></i> <strong>Bagaimana cara mendapatkan akses?</strong><br>1️⃣ Klik tombol di atas untuk menghubungi admin via WhatsApp.<br>2️⃣ Sampaikan nama, asal kota, dan pilihan kelas (Rp75.000/kelas).<br>3️⃣ Lakukan pembayaran ke rekening yang akan diinfokan admin.<br>4️⃣ Setelah konfirmasi, <strong>admin akan menambahkan nomor Anda ke Grup Private Member</strong> sesuai kelas pilihan dan mengirimkan Link Zoom aktif.<br><br><small><i class="fas fa-shield-alt"></i> Grup ini bersifat tertutup. Hanya member yang sudah lunas biaya langganan yang dapat mengakses jadwal zoom & materi eksklusif.</small></div>
+  </div>
+</div></section>
+
+<!-- Area Sertifikat Pengajar -->
+<div id="teacherAreaContainer" style="display: none; margin: 20px auto; max-width: 1300px; padding: 25px;">
+  <div class="teacher-panel"><h2><i class="fas fa-lock"></i> Area Sertifikasi Digital (Pengajar)</h2><p>Masukkan password untuk membuat sertifikat resmi</p><input type="password" id="teacherPassword" class="password-input" placeholder="Password Pengajar" style="padding:12px 20px; border-radius:60px; border:none; width:260px;"><button id="verifyTeacherBtn" class="btn btn-gold" style="background: var(--gold); color:#1f2a27; padding:12px 24px;">Akses Sertifikat</button>
+    <div id="certificateFullPanel" style="display: none; margin-top: 35px;"><div class="certificate-preview" id="certificateArea"><div style="text-align:center; border-bottom:2px solid var(--gold);"><h2 style="font-size:2rem;">MUSTABSYIR ACADEMY</h2><p>Lembaga Pendidikan Islam & Bahasa</p></div><div style="text-align:center; padding:1rem 0;"><p>Diberikan kepada :</p><input type="text" id="studentName" placeholder="Nama Lengkap Santri" style="font-size: 2rem; text-align: center; border: none; border-bottom: 2px solid var(--gold); width: 90%; background: transparent; font-weight: 700; margin: 10px 0;" value="Ahmad Fathul Lathif"><p>telah menyelesaikan program</p><select id="programType" style="padding: 6px 15px; border-radius: 30px;"><option>Ushul Fiqh</option><option>Bahasa Arab (Anak)</option><option>Ilmu Syar'i (Maqasid Syari'iah)</option><option>Bahasa Inggris (Anak - Coming Soon)</option></select><p>dengan predikat <strong>Jayyid Jiddan</strong></p></div><div style="display:flex; justify-content:space-between; flex-wrap:wrap; margin-top:1.5rem;"><div><p><strong>Pengajar</strong></p><canvas id="teacherSignature" width="200" height="80" class="signature-canvas"></canvas><button id="clearTeacherSig" style="background:#e2dccd; border:none; padding:5px 15px; border-radius:30px; margin-top:8px;">Hapus TTD</button><p id="teacherNameDisplay" style="margin-top:5px;">Ustadz Hamzah<br><span style="font-size:0.7rem;">Pengajar Bahasa Arab Anak</span></p></div><div><p><strong>Tanggal Lulus</strong></p><input type="date" id="certDate" value="2026-05-11" style="padding:8px; border-radius:20px;"></div></div><div style="text-align:center; margin-top:1rem;"><span>No. Sertifikat: MUST-</span><span id="randomId">XXXX</span></div><div style="display:flex; gap:1rem; justify-content:center; margin-top:1.5rem;"><button id="generateAndPrintBtn" class="btn btn-primary"><i class="fas fa-print"></i> Cetak</button><button id="downloadCertBtn" class="btn btn-gold"><i class="fas fa-image"></i> Download PNG</button><button id="changeTeacherSignBtn" class="btn btn-outline">Ganti TTD Ustadz Toyyib (Ushul Fiqh)</button></div></div></div></div>
+</div>
+
+<footer><div class="container"><h3 style="color: var(--gold);">MUSTABSYIR ACADEMY</h3><p><i class="fab fa-whatsapp"></i> Admin: +62 858-8249-0309 | Program Maqasid: +62 858-8249-0309</p><p>Kelas: Ushul Fiqh (75k) | Bahasa Arab Anak (75k) | Ilmu Syar'i (Program Khusus - Free Modul PDF & E-Sertifikat) | Bahasa Inggris Anak (Coming Soon)</p><p>© 2026 Mustabsyir Academy — Tholabul Ilmi Berkah</p></div></footer>
+
+<a href="https://wa.me/6285882490309?text=Assalamu'alaikum%20saya%20tertarik%20bergabung%20Mustabsyir%20Academy" class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<div class="back-top" id="backTop"><i class="fas fa-chevron-up"></i></div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+  
+  window.addEventListener('load', () => { 
+    setTimeout(() => { 
+      let loader = document.getElementById('loading-screen'); 
+      loader.style.opacity = '0'; 
+      setTimeout(() => loader.style.display = 'none', 500); 
+    }, 2500);
+  });
+  
+  const darkBtn = document.getElementById('darkModeBtn'); 
+  darkBtn.onclick = () => { document.body.classList.toggle('dark'); };
+  
+  const mobile = document.getElementById('mobileMenu'); 
+  const navLinks = document.getElementById('navLinks'); 
+  mobile.onclick = () => navLinks.classList.toggle('show');
+  
+  window.addEventListener('scroll', () => { 
+    const nav = document.getElementById('navbar'); 
+    if(window.scrollY>50) nav.classList.add('scrolled'); 
+    else nav.classList.remove('scrolled'); 
+  });
+  
+  document.getElementById('backTop').onclick = () => window.scrollTo({top:0,behavior:'smooth'});
+  
+  // SLIDER FUNCTIONALITY
+  const sliderTrack = document.getElementById('sliderTrack');
+  const slides = document.querySelectorAll('.flyer-slide');
+  const prevBtn = document.getElementById('prevSlide');
+  const nextBtn = document.getElementById('nextSlide');
+  const dotsContainer = document.getElementById('sliderDots');
+  let currentIndex = 0;
+  const totalSlides = slides.length;
+  let autoplayInterval;
+  const autoplayDelay = 5000;
+
+  function updateSlider() {
+    sliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+    document.querySelectorAll('.dot').forEach((dot, idx) => {
+      if (idx === currentIndex) dot.classList.add('active');
+      else dot.classList.remove('active');
+    });
+  }
+
+  function createDots() {
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (i === currentIndex) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        currentIndex = i;
+        updateSlider();
+        resetAutoplay();
+      });
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  function resetAutoplay() {
+    if (autoplayInterval) clearInterval(autoplayInterval);
+    autoplayInterval = setInterval(() => {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      updateSlider();
+    }, autoplayDelay);
+  }
+
+  prevBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+    updateSlider();
+    resetAutoplay();
+  });
+
+  nextBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % totalSlides;
+    updateSlider();
+    resetAutoplay();
+  });
+
+  createDots();
+  resetAutoplay();
+
+  const sliderContainer = document.querySelector('.slider-container');
+  sliderContainer.addEventListener('mouseenter', () => {
+    if (autoplayInterval) clearInterval(autoplayInterval);
+  });
+  sliderContainer.addEventListener('mouseleave', () => {
+    resetAutoplay();
+  });
+
+  // Teacher Area
+  const teacherArea = document.getElementById('teacherAreaContainer'), teacherMenuBtn = document.getElementById('teacherMenuBtn'), verifyBtn = document.getElementById('verifyTeacherBtn'), passwordInput = document.getElementById('teacherPassword'), certificatePanel = document.getElementById('certificateFullPanel');
+  teacherMenuBtn.addEventListener('click', (e) => { e.preventDefault(); if(teacherArea.style.display==='none' || teacherArea.style.display===''){ teacherArea.style.display='block'; teacherArea.scrollIntoView({behavior:'smooth'}); } else { teacherArea.style.display='none'; certificatePanel.style.display='none'; } });
+  verifyBtn.addEventListener('click', () => { if(passwordInput.value === "mustabsyir2026") { certificatePanel.style.display='block'; initCertificateFeatures(); } else alert("Kode akses salah! Hubungi pengurus."); });
+  
+  function initCertificateFeatures() {
+    const canvasSig = document.getElementById('teacherSignature'); let ctx = canvasSig.getContext('2d'); let drawing = false;
+    canvasSig.width = 200; canvasSig.height = 80; ctx.fillStyle = '#fff'; ctx.fillRect(0,0,canvasSig.width,canvasSig.height); ctx.fillStyle = '#5c4a1a'; ctx.font = "italic 14px 'Plus Jakarta Sans'"; ctx.fillText("Tanda Tangan Pengajar", 45, 45); ctx.strokeStyle = "#c9a03d"; ctx.strokeRect(0,0,canvasSig.width,canvasSig.height);
+    function getCoords(e) { const rect = canvasSig.getBoundingClientRect(); const scaleX = canvasSig.width/rect.width, scaleY = canvasSig.height/rect.height; let cx,cy; if(e.touches) { cx=e.touches[0].clientX; cy=e.touches[0].clientY; } else { cx=e.clientX; cy=e.clientY; } let x=(cx-rect.left)*scaleX, y=(cy-rect.top)*scaleY; x=Math.min(Math.max(0,x),canvasSig.width); y=Math.min(Math.max(0,y),canvasSig.height); return {x,y}; }
+    function start(e) { drawing=true; ctx.beginPath(); const {x,y}=getCoords(e); ctx.moveTo(x,y); e.preventDefault(); }
+    function draw(e) { if(!drawing) return; const {x,y}=getCoords(e); ctx.lineTo(x,y); ctx.strokeStyle = "#b8860b"; ctx.lineWidth=2.2; ctx.stroke(); e.preventDefault(); }
+    function stop() { drawing=false; ctx.beginPath(); }
+    canvasSig.addEventListener('mousedown',start); canvasSig.addEventListener('mousemove',draw); canvasSig.addEventListener('mouseup',stop); canvasSig.addEventListener('touchstart',start); canvasSig.addEventListener('touchmove',draw); canvasSig.addEventListener('touchend',stop);
+    document.getElementById('clearTeacherSig')?.addEventListener('click',()=>{ ctx.clearRect(0,0,canvasSig.width,canvasSig.height); ctx.fillStyle='#fff'; ctx.fillRect(0,0,canvasSig.width,canvasSig.height); ctx.strokeRect(0,0,canvasSig.width,canvasSig.height); ctx.fillStyle='#5c4a1a'; ctx.fillText("Tanda Tangan Pengajar", 45, 45); });
+    document.getElementById('randomId').innerText = Math.floor(1000+Math.random()*9000);
+    let currentTeacher="hamzah"; const teacherSpan=document.getElementById('teacherNameDisplay'), changeBtn=document.getElementById('changeTeacherSignBtn');
+    changeBtn?.addEventListener('click',()=>{ if(currentTeacher==="hamzah"){ currentTeacher="toyyib"; teacherSpan.innerHTML="Ustadz Toyyib Maulidi, Lc., M.Pd.<br><span style='font-size:0.7rem;'>Alumni Universitas Islam Madinah</span>"; changeBtn.innerText="Ganti ke Ustadz Hamzah (Bahasa Arab Anak)"; } else { currentTeacher="hamzah"; teacherSpan.innerHTML="Ustadz Hamzah<br><span style='font-size:0.7rem;'>Pengajar Bahasa Arab Anak</span>"; changeBtn.innerText="Ganti ke Ustadz Toyyib (Ushul Fiqh)"; } ctx.clearRect(0,0,canvasSig.width,canvasSig.height); ctx.fillStyle='#fff'; ctx.fillRect(0,0,canvasSig.width,canvasSig.height); ctx.strokeRect(0,0,canvasSig.width,canvasSig.height); ctx.fillStyle='#5c4a1a'; ctx.fillText("Tanda Tangan Pengajar", 45, 45); });
+    async function downloadCertImg() { const el = document.getElementById('certificateArea'); const btns = el.querySelectorAll('button'); btns.forEach(btn=>btn.style.display='none'); try{ const canvas = await html2canvas(el, { scale: 2.5, backgroundColor: '#fffef7' }); const link = document.createElement('a'); link.download = `Sertifikat_${document.getElementById('studentName')?.value.trim() || 'Santri'}.png`; link.href = canvas.toDataURL(); link.click(); } catch(e){ alert("Gagal generate gambar."); } btns.forEach(btn=>btn.style.display='inline-flex'); }
+    function printCert() { const content = document.getElementById('certificateArea').cloneNode(true); const btns = content.querySelectorAll('button'); btns.forEach(btn=>btn.remove()); let canvasClone = content.querySelector('#teacherSignature'); if(canvasClone){ let img = document.createElement('img'); img.src = document.getElementById('teacherSignature').toDataURL(); img.style.width='200px'; img.style.height='80px'; canvasClone.parentNode.replaceChild(img,canvasClone); } const win = window.open('','_blank'); win.document.write(`<html><head><title>Sertifikat Mustabsyir</title><style>body{font-family:'Plus Jakarta Sans',sans-serif; padding:2rem;}</style></head><body>${content.outerHTML}</body></html>`); win.document.close(); win.print(); }
+    document.getElementById('generateAndPrintBtn')?.addEventListener('click', printCert);
+    document.getElementById('downloadCertBtn')?.addEventListener('click', downloadCertImg);
+  }
+</script>
+</body>
+</html>
